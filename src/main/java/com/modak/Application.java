@@ -40,29 +40,29 @@ public class Application {
 
     private static void demonstrateRateLimiting(NotificationService service) {
 
-        // === Test 1: Status notifications (límite: 2 por minuto) ===
+        // === Test 1: Status notifications (limit: 2 per minute) ===
         logger.info("\n--- Test 1: Status notifications (max 2 per minute) ---");
         sendSafe(service, "status", "user1", "status update 1");
         sendSafe(service, "status", "user1", "status update 2");
         sendSafe(service, "status", "user1", "status update 3"); //  Should fail
 
-        // === Test 2: News notifications (límite: 1 por día) ===
+        // === Test 2: News notifications (limit: 1 per day) ===
         logger.info("\n--- Test 2: News notifications (max 1 per day) ---");
         sendSafe(service, "news", "user1", "daily news 1");
         sendSafe(service, "news", "user1", "daily news 2"); //  Should fail
 
-        // === Test 3: Usuarios diferentes (independientes) ===
+        // === Test 3: Different users (independent limits) ===
         logger.info("\n--- Test 3: Different users (independent limits) ---");
-        sendSafe(service, "news", "user2", "news for user2"); //  (user2 es diferente)
+        sendSafe(service, "news", "user2", "news for user2");
 
-        // === Test 4: Marketing notifications (límite: 3 por hora) ===
+        // === Test 4: Marketing notifications (limit: 3 per hour) ===
         logger.info("\n--- Test 4: Marketing notifications (max 3 per hour) ---");
         sendSafe(service, "marketing", "user3", "promo 1");
         sendSafe(service, "marketing", "user3", "promo 2");
         sendSafe(service, "marketing", "user3", "promo 3");
         sendSafe(service, "marketing", "user3", "promo 4"); //  Should fail
 
-        // === Test 5: Tipo desconocido ===
+        // === Test 5: Unknown notification type ===
         logger.info("\n--- Test 5: Unknown notification type ---");
         sendSafe(service, "unknown", "user1", "test"); //  Should fail
 
