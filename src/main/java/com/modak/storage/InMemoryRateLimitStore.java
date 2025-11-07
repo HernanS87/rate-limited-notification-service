@@ -2,6 +2,7 @@ package com.modak.storage;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.*;
@@ -11,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * In-memory implementation of rate limit storage.
  * Thread-safe using ConcurrentHashMap.
  */
+@Component
 public class InMemoryRateLimitStore implements RateLimitStore {
 
     private static final Logger logger = LoggerFactory.getLogger(InMemoryRateLimitStore.class);

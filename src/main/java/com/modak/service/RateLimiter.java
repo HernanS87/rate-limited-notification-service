@@ -4,6 +4,7 @@ import com.modak.model.NotificationRateLimit;
 import com.modak.storage.RateLimitStore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.List;
 /**
  * Implements the Sliding Window algorithm for rate limiting.
  */
+@Component
 public class RateLimiter {
 
     private static final Logger logger = LoggerFactory.getLogger(RateLimiter.class);

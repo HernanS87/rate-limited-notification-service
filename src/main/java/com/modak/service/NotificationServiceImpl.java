@@ -5,12 +5,14 @@ import com.modak.gateway.Gateway;
 import com.modak.model.NotificationRateLimit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import java.util.Map;
 
 /**
  * Orchestrates rate limit validation before sending notifications.
  */
+@Service
 public class NotificationServiceImpl implements NotificationService {
 
     private static final Logger logger = LoggerFactory.getLogger(NotificationServiceImpl.class);

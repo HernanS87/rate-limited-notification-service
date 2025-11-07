@@ -10,6 +10,8 @@ import com.modak.storage.InMemoryRateLimitStore;
 import com.modak.storage.RateLimitStore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.time.Duration;
 import java.util.Map;
@@ -17,11 +19,26 @@ import java.util.Map;
 /**
  * Main class with demonstration of the rate limiting system.
  */
+@SpringBootApplication
 public class Application {
 
     private static final Logger logger = LoggerFactory.getLogger(Application.class);
 
     public static void main(String[] args) {
+        // Check if we should run the demo or start the Spring Boot server
+        if (args.length > 0 && args[0].equals("--demo")) {
+            runDemo();
+        } else {
+            // Start Spring Boot application
+            SpringApplication.run(Application.class, args);
+        }
+    }
+
+    /**
+     * Runs a standalone demo without Spring Boot.
+     * Usage: java -jar app.jar --demo
+     */
+    public static void runDemo()  {
         logger.info("=== Rate Limited Notification Service Demo ===\n");
 
         Map<String, NotificationRateLimit> rateLimits = Map.of(
